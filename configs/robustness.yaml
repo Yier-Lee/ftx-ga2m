@@ -1,0 +1,46 @@
+# Alternative training windows, label gaps, label definitions and horizons.
+include: [base.yaml]
+
+models:
+  ftx_ga2m:
+    type: ftx_ga2m
+    tasks: [onset_over, onset_2y]
+  xgb_28:
+    type: xgboost
+    features: raw28
+    tasks: [onset_over, onset_2y]
+  ftx_ga2m_window10:
+    type: ftx_ga2m
+    protocol: {window: 10}
+    tasks: [onset]
+  xgb_28_window10:
+    type: xgboost
+    features: raw28
+    protocol: {window: 10}
+    tasks: [onset]
+  ftx_ga2m_gap1:
+    type: ftx_ga2m
+    protocol: {gap: 1}
+    tasks: [onset]
+  xgb_28_gap1:
+    type: xgboost
+    features: raw28
+    protocol: {gap: 1}
+    tasks: [onset]
+  ftx_ga2m_gap3:
+    type: ftx_ga2m
+    protocol: {gap: 3}
+    tasks: [onset]
+  xgb_28_gap3:
+    type: xgboost
+    features: raw28
+    protocol: {gap: 3}
+    tasks: [onset]
+  trace_gap3:
+    type: trace
+    protocol: {gap: 3}
+    tasks: [onset]
+  agx_gap3:
+    type: agx
+    protocol: {gap: 3}
+    tasks: [onset]

@@ -1,0 +1,12 @@
+# One-at-a-time sensitivity of FTX-GA2M (single seed).
+include: [base.yaml]
+
+models:
+  sens_k0:    {type: ftx_ga2m, n_pairs: 0, seeds: [0], tasks: [onset]}
+  sens_k5:    {type: ftx_ga2m, n_pairs: 5, seeds: [0], tasks: [onset]}
+  sens_k10:   {type: ftx_ga2m, n_pairs: 10, seeds: [0], tasks: [onset]}
+  sens_k20:   {type: ftx_ga2m, n_pairs: 20, seeds: [0], tasks: [onset]}
+  sens_k30:   {type: ftx_ga2m, n_pairs: 30, seeds: [0], tasks: [onset]}
+  sens_w1:    {type: ftx_ga2m, scale_pos_weight: 1.0, seeds: [0], tasks: [onset]}
+  sens_w30:   {type: ftx_ga2m, scale_pos_weight: 30.0, seeds: [0], tasks: [onset]}
+  sens_depth3: {type: ftx_ga2m, params: {max_depth: 3}, seeds: [0], tasks: [onset]}

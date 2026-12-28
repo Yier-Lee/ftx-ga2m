@@ -1,0 +1,27 @@
+# Shared paths, tasks and residual window. Experiment files include this file.
+data_dir: data/raw
+cache_dir: cache
+output_dir: results/scores
+
+# Window of the label-free cross-view residual models (fiscal years start .. t - gap).
+residual_protocol:
+  gap: 2
+  start: 1991
+
+tasks:
+  onset:            # early warning: clean in t, misstatement begins in t+1
+    label: onset_next
+    years: {from: 1999, to: 2008}
+    protocol: {gap: 2}
+  detect:           # contemporaneous detection, protocol of Bao et al. (2020)
+    label: misstate
+    years: {from: 2003, to: 2008}
+    protocol: {gap: 2}
+  onset_over:       # income-increasing onsets only
+    label: onset_over
+    years: {from: 1999, to: 2008}
+    protocol: {gap: 2}
+  onset_2y:         # misstatement begins in t+1 or t+2
+    label: onset_2y
+    years: {from: 1999, to: 2008}
+    protocol: {gap: 3}

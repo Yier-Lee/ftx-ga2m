@@ -1,0 +1,33 @@
+# Component ablations of FTX-GA2M on the early-warning task.
+include: [base.yaml]
+
+models:
+  abl_no_pairs:
+    type: ftx_ga2m
+    n_pairs: 0
+    tasks: [onset]
+  abl_random_pairs:
+    type: ftx_ga2m
+    pair_mode: random
+    tasks: [onset]
+  abl_within_pairs:
+    type: ftx_ga2m
+    pair_mode: within
+    tasks: [onset]
+  abl_any_pairs:
+    type: ftx_ga2m
+    pair_mode: any
+    tasks: [onset]
+  abl_no_residuals:
+    type: ftx_ga2m
+    blocks: [raw_fin, fin, raw_tax, tax]
+    tasks: [onset]
+  abl_financial_only:
+    type: ftx_ga2m
+    blocks: [raw_fin, fin]
+    pair_mode: any
+    tasks: [onset]
+  abl_global_scaling:
+    type: ftx_ga2m
+    residuals: global
+    tasks: [onset]

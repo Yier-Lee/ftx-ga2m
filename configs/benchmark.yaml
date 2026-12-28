@@ -1,0 +1,46 @@
+# FTX-GA2M and all comparison models on the early-warning and detection tasks.
+include: [base.yaml]
+
+models:
+  ftx_ga2m:
+    type: ftx_ga2m
+    explain: true
+    tasks: [onset, detect]
+  lr_dechow:
+    type: logistic
+    features: dechow
+    tasks: [onset, detect]
+  lr_all:
+    type: logistic
+    features: [raw_fin, fin, raw_tax, tax, resid]
+    tasks: [onset]
+  rusboost_28:
+    type: rusboost
+    tasks: [onset, detect]
+  xgb_28:
+    type: xgboost
+    features: raw28
+    tasks: [onset, detect]
+  xgb_fin:
+    type: xgboost
+    features: [raw_fin, fin]
+    tasks: [onset, detect]
+  xgb_all:
+    type: xgboost
+    features: [raw_fin, fin, raw_tax, tax, resid]
+    tasks: [onset, detect]
+  trace:
+    type: trace
+    tasks: [onset, detect]
+  agx:
+    type: agx
+    tasks: [onset, detect]
+  esge:
+    type: esge
+    tasks: [onset, detect]
+  rf_all:
+    type: random_forest
+    tasks: [onset, detect]
+  iforest:
+    type: isolation_forest
+    tasks: [onset, detect]

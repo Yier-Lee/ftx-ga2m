@@ -1,0 +1,23 @@
+# Two test years, a few models: a fast end-to-end check of the installation (about five minutes).
+include: [base.yaml]
+
+output_dir: results/quick
+tasks:
+  onset:
+    label: onset_next
+    years: [2003, 2004]
+    protocol: {gap: 2}
+
+models:
+  ftx_ga2m:
+    type: ftx_ga2m
+    explain: true
+    tasks: [onset]
+  xgb_28:
+    type: xgboost
+    features: raw28
+    tasks: [onset]
+  lr_dechow:
+    type: logistic
+    features: dechow
+    tasks: [onset]
